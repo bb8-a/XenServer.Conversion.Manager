@@ -13,7 +13,7 @@ PowerShell functions for the [XenServer Conversion Manager](https://docs.xenserv
 Copy the `XenServer.Conversion.Manager` folder into one of the folders in `$env:PSModulePath`, or import it from where it is:
 
 ```powershell
-Import-Module C:\_psmodules\XenServer.Conversion.Manager\XenServer.Conversion.Manager.psd1
+Import-Module XenServer.Conversion.Manager
 ```
 
 ## Quick start
