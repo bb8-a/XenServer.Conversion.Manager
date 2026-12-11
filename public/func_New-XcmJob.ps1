@@ -118,7 +118,7 @@ function New-XcmJob
     {
         $sw = [System.Diagnostics.Stopwatch]::StartNew()
         $cmdName = $PSCmdlet.MyInvocation.MyCommand.Name
-        $operationId = 'job.create'
+        $operationId = 'xcm.job.create'
         $PSCmdlet.WriteVerbose("$([DateTime]::Now.ToString('yyyy-MM-dd hh:mm:ss tt zzz')),$operationId,Information,Start $cmdName (ParameterSet: $($PSCmdlet.ParameterSetName)).")
         try
         {

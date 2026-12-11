@@ -31,7 +31,7 @@ function Disconnect-XcmServer
     {
         $sw = [System.Diagnostics.Stopwatch]::StartNew()
         $cmdName = $PSCmdlet.MyInvocation.MyCommand.Name
-        $operationId = $cmdName
+        $operationId = 'xcm.server.disconnect'
         $PSCmdlet.WriteVerbose("$([DateTime]::Now.ToString('yyyy-MM-dd hh:mm:ss tt zzz')),$operationId,Information,Start $cmdName (ParameterSet: $($PSCmdlet.ParameterSetName)).")
         try
         {

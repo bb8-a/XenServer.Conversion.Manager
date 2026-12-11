@@ -48,7 +48,7 @@ function Get-XcmJob
     {
         $sw = [System.Diagnostics.Stopwatch]::StartNew()
         $cmdName = $PSCmdlet.MyInvocation.MyCommand.Name
-        $operationId = 'job.get_all'
+        $operationId = 'xcm.job.get_all'
         $PSCmdlet.WriteVerbose("$([DateTime]::Now.ToString('yyyy-MM-dd hh:mm:ss tt zzz')),$operationId,Information,Start $cmdName (ParameterSet: $($PSCmdlet.ParameterSetName)).")
         try
         {

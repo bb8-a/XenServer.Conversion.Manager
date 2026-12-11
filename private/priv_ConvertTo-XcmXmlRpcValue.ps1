@@ -41,7 +41,7 @@ function ConvertTo-XcmXmlRpcValue
     {
         $sw = [System.Diagnostics.Stopwatch]::StartNew()
         $cmdName = $PSCmdlet.MyInvocation.MyCommand.Name
-        $operationId = $cmdName
+        $operationId = 'xcm.convert.to.xml.rpc.value'
         $PSCmdlet.WriteVerbose("$([DateTime]::Now.ToString('yyyy-MM-dd hh:mm:ss tt zzz')),$operationId,Information,Start $cmdName (ParameterSet: $($PSCmdlet.ParameterSetName)).")
         try
         {
