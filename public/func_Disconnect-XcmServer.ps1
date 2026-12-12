@@ -53,12 +53,7 @@ function Disconnect-XcmServer
         {
             if ($null -eq $script:XcmSession)
             {
-                $errorRecord = [System.Management.Automation.ErrorRecord]::new(
-                    [System.InvalidOperationException]::new('There is no XCM session to disconnect.'),
-                    'XcmNotConnected',
-                    [System.Management.Automation.ErrorCategory]::ConnectionError,
-                    $null
-                )
+                $errorRecord = [System.Management.Automation.ErrorRecord]::new([System.InvalidOperationException]::new('There is no XCM session to disconnect.'),'XcmNotConnected',[System.Management.Automation.ErrorCategory]::ConnectionError,$null)
                 $PSCmdlet.WriteError($errorRecord)
             }
             else
