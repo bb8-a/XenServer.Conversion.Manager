@@ -1,43 +1,12 @@
 function Invoke-XcmRpc
 {
-<#
-    .SYNOPSIS
-        Calls an XCM XML-RPC method and returns the converted result.
-
-    .DESCRIPTION
-        Builds an XML-RPC methodCall whose first parameter is the credential struct (Username, Password) from
-        the current XCM session, followed by any extra parameters, and posts it to the XCM appliance. An XML-RPC
-        fault, or a Status/Value result whose Status is not Success, becomes a terminating error. Request and
-        response bodies are never logged because they contain passwords.
-
-    .PARAMETER MethodName
-        The XML-RPC method to call, for example job.get_all.
-
-    .PARAMETER Parameter
-        Extra method parameters that follow the credential struct, such as the JobInfo struct for job.create.
-
-    .EXAMPLE
-        Invoke-XcmRpc -MethodName 'job.get_all'
-
-    .INPUTS
-        None.
-
-    .OUTPUTS
-        System.Object
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-        Private function of the XenServer.Conversion.Manager module
-
-    .LINK
-        https://docs.xenserver.com/en-us/xenserver/8/conversion-manager
-#>
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([System.Object])]
     param
     (
         [Parameter(Mandatory = $true)]
         [ValidatePattern('^[A-Za-z0-9_.]+$')]
+        [ValidateSet('job.get_all','job.create','job.clear')]
         [string]$MethodName,
         [Parameter(Mandatory = $false)]
         [object[]]$Parameter
